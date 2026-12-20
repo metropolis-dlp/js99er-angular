@@ -49,19 +49,9 @@ export class BasicProgram {
             .map(line => BasicProgramLine.parse(line))
             .sort((a, b) => a.lineNumber - b.lineNumber);
 
-        /*
-        
-        for (let i = 1; i < lines.length; i++) {
-            if (lines[i].lineNumber === lines[i - 1].lineNumber) {
-                throw new Error(`Duplicate BASIC line number: ${lines[i].lineNumber}`);
-            }
+        if (new Set(lines.map(p => p.lineNumber)).size !== lines.length) {
+            throw new Error(`Duplicate BASIC line number`);
         }
-        
-        const addressLimit = Math.min(vdp.getMemorySize(), 0x10000);
-        if (lineAddress > addressLimit) {
-            throw new Error("BASIC program is too large for VDP memory");
-        }
-        */
 
         // -- Load code lines
         const lineTable: { number: number, address: number }[] = []

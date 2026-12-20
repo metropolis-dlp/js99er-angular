@@ -1,16 +1,56 @@
-<div class="toolbar">
-    <button mat-raised-button (click)="decode()">Load</button>
-    <button mat-raised-button color="primary" (click)="loadProgram()">Save</button>    
-</div>
+<div class="content">
+    <div class="toolbar">
+        <button mat-raised-button (click)="getFromMemory()">Get from memory</button>
+        <button mat-raised-button color="primary" (click)="storeInMemory()">Store in memory</button>    
+    </div>
 
-<textarea class="code" name="message" rows="10"></textarea>
+    <mat-form-field class="code" appearance="outline" floatLabel="always" subscriptSizing="dynamic">
+        <mat-label>BASIC Program</mat-label>
+        <textarea matInput rows="10" [(ngModel)]="programText"
+                (focus)="onTextFocus()"
+                (blur)="onTextBlur()"></textarea>
+    </mat-form-field>
 
-<hr />
+    <hr />
 
-<div class="scratch-pad-memory">
-</div>
+    <mat-card class="memory-card">
+        <mat-card-header>
+            <mat-card-title>Scratch-Pad Memory</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="address-list">
+                <div class="address-row">
+                    <span class="address-label">Line number table top</span>
+                    <span class="address-value">{{ lineTableTop() }}</span>
+                </div>
+                <div class="address-row">
+                    <span class="address-label">Line number table bottom</span>
+                    <span class="address-value">{{ lineTableBottom() }}</span>
+                </div>
+                <div class="address-row">
+                    <span class="address-label">Last byte of statements list</span>
+                    <span class="address-value">{{ lastByteOfStatementsList() }}</span>
+                </div>
+            </div>
 
-<hr />
+            @if (lineNumberTableView()) {
+                <pre class="hex-view">{{ lineNumberTableView() }}</pre>
+            } @else {
+                <div class="empty-message">No line number table data.</div>
+            }
+        </mat-card-content>
+    </mat-card>
 
-<div class="vdp-memory">    
+    <mat-card class="memory-card">
+        <mat-card-header>
+            <mat-card-title>VDP Memory</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            @if (vdpMemoryView()) {
+                <pre class="hex-view">{{ vdpMemoryView() }}</pre>
+            } @else {
+                <div class="empty-message">No BASIC program code in VDP memory.</div>
+            }
+        </mat-card-content>
+    </mat-card>
 </div>

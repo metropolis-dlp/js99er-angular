@@ -155,26 +155,29 @@ export class MainComponent implements OnInit, AfterViewInit, OnDestroy {
             case 'log':
                 this.tabIndex = 0;
                 break;
-            case 'disk':
+            case 'basic-program':
                 this.tabIndex = 1;
                 break;
-            case 'tape':
+            case 'disk':
                 this.tabIndex = 2;
                 break;
-            case 'keyboard':
+            case 'tape':
                 this.tabIndex = 3;
                 break;
-            case 'debugger':
+            case 'keyboard':
                 this.tabIndex = 4;
                 break;
-            case 'graphics':
+            case 'debugger':
                 this.tabIndex = 5;
                 break;
-            case 'options':
+            case 'graphics':
                 this.tabIndex = 6;
                 break;
-            case 'about':
+            case 'options':
                 this.tabIndex = 7;
+                break;
+            case 'about':
+                this.tabIndex = 8;
                 break;
         }
     }
@@ -186,24 +189,27 @@ export class MainComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.location.go("/log");
                 break;
             case 1:
-                this.location.go("/disk");
+                this.location.go("/basic-program");
                 break;
             case 2:
-                this.location.go("/tape");
+                this.location.go("/disk");
                 break;
             case 3:
-                this.location.go("/keyboard");
+                this.location.go("/tape");
                 break;
             case 4:
-                this.location.go("/debugger");
+                this.location.go("/keyboard");
                 break;
             case 5:
-                this.location.go("/graphics");
+                this.location.go("/debugger");
                 break;
             case 6:
-                this.location.go("/options");
+                this.location.go("/graphics");
                 break;
             case 7:
+                this.location.go("/options");
+                break;
+            case 8:
                 this.location.go("/about");
                 break;
         }

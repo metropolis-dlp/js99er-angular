@@ -10,6 +10,11 @@
             <log [active]="tabIndex === 0"></log>
           </div>
         </mat-tab>
+        <mat-tab label="Basic Program">
+          <div class="tab-content">
+            <basic-program></basic-program>
+          </div>
+        </mat-tab>
         <mat-tab label="Disk">
           <div class="tab-content">
             <disk [diskImages]="diskImages()"></disk>
@@ -22,17 +27,17 @@
         </mat-tab>
         <mat-tab label="Keyboard">
           <div class="tab-content">
-            <keyboard [visible]="tabIndex === 3"></keyboard>
+            <keyboard [visible]="tabIndex === 4"></keyboard>
           </div>
         </mat-tab>
         <mat-tab label="Debugger">
           <div class="tab-content">
-            <debugger [visible]="tabIndex === 4"></debugger>
+            <debugger [visible]="tabIndex === 5"></debugger>
           </div>
         </mat-tab>
         <mat-tab label="Graphics">
           <div class="tab-content">
-            <graphics [visible]="tabIndex === 5"></graphics>
+            <graphics [visible]="tabIndex === 6"></graphics>
           </div>
         </mat-tab>
         <mat-tab label="Options">

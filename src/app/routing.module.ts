@@ -6,6 +6,7 @@ import {WasmService} from "./services/wasm.service";
 
 const routes: Routes = [
     {path: 'log', component: MainComponent, resolve: {source: WasmService}},
+    {path: 'basic-program', component: MainComponent, resolve: {source: WasmService}},
     {path: 'disk', component: MainComponent, resolve: {source: WasmService}},
     {path: 'tape', component: MainComponent, resolve: {source: WasmService}},
     {path: 'keyboard', component: MainComponent, resolve: {source: WasmService}},

@@ -47,6 +47,7 @@ import {DebuggerDialogComponent} from "./components/debugger-dialog/debugger-dia
 import {MatGridListModule} from "@angular/material/grid-list";
 import {HexInputFieldComponent} from "./components/hex-input-field/hex-input-field.component";
 import {ErrorDialogComponent} from "./components/error-dialog/error-dialog.component";
+import {BasicProgramComponent} from "./components/basic-program/basic-program.component";
 
 @NgModule({
     declarations: [
@@ -65,7 +66,8 @@ import {ErrorDialogComponent} from "./components/error-dialog/error-dialog.compo
         MainComponent,
         DebuggerDialogComponent,
         HexInputFieldComponent,
-        ErrorDialogComponent
+        ErrorDialogComponent,
+        BasicProgramComponent
     ],
     imports: [
         BrowserModule,
